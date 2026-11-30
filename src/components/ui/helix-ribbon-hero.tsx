@@ -28,6 +28,11 @@ export type HelixProject = {
   title: string
   /** Alt text for the grid card. Defaults to title. */
   alt?: string
+  /**
+   * Focal point as a CSS object-position ("x% y%"). Crops in the grid and on
+   * the ribbon keep this point in frame instead of cutting from the centre.
+   */
+  position?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -44,6 +49,8 @@ export interface HelixRibbonHeroProps {
   headingAs?: "h1" | "h2" | "h3"
   portrait?: string
   portraitAlt?: string
+  /** Focal point of the portrait crop, as a CSS object-position. */
+  portraitPosition?: string
   /** Up to twelve ride the ribbon; the first six fill the closing grid. */
   projects?: HelixProject[]
   showNav?: boolean
@@ -201,6 +208,7 @@ export default function HelixRibbonHero({
   headingAs = "h1",
   portrait = IMG + "portrait.webp",
   portraitAlt = "Portrait",
+  portraitPosition = "50% 50%",
   projects = DEFAULT_PROJECTS,
   showNav = true,
   topInset = 0,
@@ -314,7 +322,7 @@ export default function HelixRibbonHero({
         // width spans the whole card; height follows the image's ratio and is
         // centred, so taller-than-3:2 images are cropped instead of squashed
         el.style.backgroundSize = px(sw * S) + " auto"
-        el.style.backgroundPosition = px(1 - (back ? S - 1 - j : j) * sw) + " 50%"
+        el.style.backgroundPosition = px(1 - (back ? S - 1 - j : j) * sw) + " " + (el.dataset.fy || "50%")
         el.style.transform =
           "rotateY(" + ((a * 180) / Math.PI).toFixed(3) + "deg) translate3d(" + px(-sw / 2 - 1) + "," + px(y - L.ch / 2 + dy / 2) + "," + px(L.R) + ") skewY(" + (-skew).toFixed(3) + "deg)" + (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "")
       }
@@ -339,7 +347,7 @@ export default function HelixRibbonHero({
       const lg = cap * 0.1
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
-      const f = Math.min(((mobile ? 0.9 : 0.8) * W) / bw, ((mobile ? 0.36 : 0.47) * H) / bh)
+      const f = Math.min(((mobile ? 0.8 : 0.8) * W) / bw, ((mobile ? 0.36 : 0.47) * H) / bh)
       const capH = cap * f
       const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015)
       const topY = H * (mobile ? -0.08 : -0.06) - (bh * f) / 2
@@ -370,11 +378,14 @@ export default function HelixRibbonHero({
       const navH = navEl ? navEl.offsetHeight : topInset
       L.cols = cols
       L.tw = (W - 2 * g - (cols - 1) * gx) / cols
-      L.th = L.tw / 1.5
       const capRow = 22
       const rows = Math.ceil(tiles.length / cols)
-      L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
       L.top = navH + (mobile ? 12 : g * 0.6)
+      // Tiles are as tall as the screen allows, up to 4:5, so portrait
+      // images keep their subject; never wider than the original 3:2.
+      const fitH = (H - L.top - g - (rows - 1) * gy) / rows - capRow
+      L.th = Math.max(L.tw / 1.5, Math.min(L.tw * 1.25, fitH))
+      L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
       L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
       cards.forEach((c) => {
         const img = c.firstElementChild as HTMLElement
@@ -608,7 +619,7 @@ export default function HelixRibbonHero({
               {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
             </Heading>
             <div ref={portRef} className="hrh-port">
-              <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
+              <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none", objectPosition: portraitPosition }} draggable={false} />
             </div>
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
               {letters(name, 0.3)}
@@ -617,7 +628,12 @@ export default function HelixRibbonHero({
               <div ref={screwRef} className="hrh-screw">
                 {ribbon.flatMap((pr, i) =>
                   Array.from({ length: HELIX.slices * 2 }, (_, j) => (
-                    <div key={i + "-" + j} className="hrh-slice" style={{ backgroundImage: "url(" + JSON.stringify(pr.src) + ")" }} />
+                    <div
+                      key={i + "-" + j}
+                      className="hrh-slice"
+                      data-fy={(pr.position || "50% 50%").split(" ")[1] || "50%"}
+                      style={{ backgroundImage: "url(" + JSON.stringify(pr.src) + ")" }}
+                    />
                   )),
                 )}
               </div>
@@ -635,7 +651,7 @@ export default function HelixRibbonHero({
           {tiles.map((pr, i) => (
             <div key={i} className="hrh-card">
               <div className="hrh-card-img">
-                <img src={pr.src} alt={pr.alt ?? pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                <img src={pr.src} alt={pr.alt ?? pr.title} width={720} height={480} style={{ maxWidth: "none", objectPosition: pr.position }} loading="lazy" draggable={false} />
               </div>
               <div className="hrh-cap" style={{ opacity: 0 }}>
                 <span>{pr.title}</span>
