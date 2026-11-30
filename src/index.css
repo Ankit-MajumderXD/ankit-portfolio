@@ -53,18 +53,20 @@
 }
 
 /* Per-project identity colour, used as a subtle secondary accent.
-   Set with data-project="chora|astro|mirofish|fidus" on a wrapper, then use
+   Set with data-project="chora|astro|mirofish|fidus|campusfish" on a wrapper, then use
    `text-project`, `bg-project-soft`, `border-project`. Hues match the colours
    each case study already uses. */
 [data-project="chora"]    { --project: var(--color-violet-600);  --project-soft: rgb(124 58 237 / 0.1); }
 [data-project="astro"]    { --project: var(--color-blue-600);    --project-soft: rgb(37 99 235 / 0.1); }
 [data-project="mirofish"] { --project: var(--color-emerald-700); --project-soft: rgb(5 150 105 / 0.1); } /* 700: 600 fails text contrast on the light canvas */
 [data-project="fidus"]    { --project: var(--color-cyan-700);    --project-soft: rgb(8 145 178 / 0.1); }
+[data-project="campusfish"] { --project: var(--color-lime-700);  --project-soft: rgb(101 163 13 / 0.1); } /* 700 for text contrast on the light canvas */
 
 .dark[data-project="chora"],    .dark [data-project="chora"]    { --project: var(--color-violet-400);  --project-soft: rgb(167 139 250 / 0.12); }
 .dark[data-project="astro"],    .dark [data-project="astro"]    { --project: var(--color-blue-400);    --project-soft: rgb(96 165 250 / 0.12); }
 .dark[data-project="mirofish"], .dark [data-project="mirofish"] { --project: var(--color-emerald-400); --project-soft: rgb(52 211 153 / 0.12); }
 .dark[data-project="fidus"],    .dark [data-project="fidus"]    { --project: var(--color-cyan-400);    --project-soft: rgb(34 211 238 / 0.12); }
+.dark[data-project="campusfish"], .dark [data-project="campusfish"] { --project: var(--color-lime-400); --project-soft: rgb(163 230 53 / 0.12); }
 
 /* ------------------------------------------------------------------ */
 /* Tailwind tokens                                                     */

@@ -9,6 +9,7 @@ export const PROJECT_ACCENT: Record<string, string> = {
   "astro-rescue-ai": "astro",
   "miro-fish": "mirofish",
   fidus: "fidus",
+  "campus-fish": "campusfish",
 };
 
 export function getProject(id: string): Project | undefined {
@@ -16,7 +17,8 @@ export function getProject(id: string): Project | undefined {
 }
 
 // Reading order follows src/data/projects.ts, which matches the existing
-// "Next case study" chain: Chõra → Astro Rescue AI → Miro Fish → Fidus.
+// "Next case study" chain: Chõra → Astro Rescue AI → Miro Fish → Fidus →
+// Campus Fish.
 export function getCaseStudyNeighbours(id: string): {
   previous?: Project;
   next?: Project;

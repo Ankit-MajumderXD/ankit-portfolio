@@ -9,6 +9,7 @@ import Chora from "./pages/Chora";
 import Fidus from "./pages/Fidus";
 import AstroRescue from "./pages/AstroRescue";
 import MiroFish from "./pages/MiroFish";
+import CampusFish from "./pages/CampusFish";
 
 // Dev-only previews (design foundation, shared case-study components). The
 // DEV check is a build-time constant, so production builds drop them.
@@ -37,6 +38,7 @@ function App() {
           <Route path="/projects/fidus" element={<Fidus />} />
           <Route path="/projects/astro-rescue-ai" element={<AstroRescue />} />
           <Route path="/projects/miro-fish" element={<MiroFish />} />
+          <Route path="/projects/campus-fish" element={<CampusFish />} />
           {Foundation && (
             <Route
               path="/__foundation"

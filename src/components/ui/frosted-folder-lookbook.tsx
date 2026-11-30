@@ -43,7 +43,7 @@ export type FrostedFolderLookbookProps = {
   footer?: string
   /** Liquid chrome wordmark at the bottom-right of the cover. Keep it short. */
   wordmark?: string
-  /** The sheets inside; the first four are used. */
+  /** The sheets inside; up to six are used (one row on wide stages, two per row on phones). */
   sheets: FolderSheet[]
   openLabel?: string
   closeLabel?: string
@@ -303,7 +303,7 @@ export function FrostedFolderLookbook({
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
-  const list = React.useMemo(() => sheets.slice(0, 4), [sheets])
+  const list = React.useMemo(() => sheets.slice(0, 6), [sheets])
   const n = list.length
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const [open, setOpen] = React.useState(defaultOpen)

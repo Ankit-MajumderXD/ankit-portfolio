@@ -22,13 +22,12 @@ export default function FooterCTA() {
         </p>
       </CaseStudyCTA>
 
-      {/* Last case study: previous project, then the original "back to portfolio" card. */}
+      {/* Previous project, then on to Campus Fish (the last case study). */}
       <CaseStudyNavigation
         currentId="fidus"
-        endLabel="Back to Portfolio"
-        endTitle="Explore More Projects"
-        endDescription="Continue exploring AI-powered products, intelligent systems and modern digital experiences built to solve meaningful real-world problems."
-        endCta="Back to Portfolio"
+        nextLabel="Continue Exploring"
+        nextDescription="Explore the hackathon-winning AI agent that reads university notices and alerts students when a circular applies to them."
+        nextCta="Next Case Study"
       />
     </>
   );

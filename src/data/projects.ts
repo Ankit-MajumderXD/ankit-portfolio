@@ -3,6 +3,8 @@ import astrotrackImg from "../assets/projects/astro-cover.webp";
 import mirofishImg from "../assets/projects/mirofish-cover.webp";
 import choraImg from "../assets/projects/chora-cover.webp";
 import fidusImg from "../assets/projects/fidus-cover.webp";
+// Campus Fish: the team's own hackathon poster.
+import campusfishImg from "../assets/projects/campusfish-cover.webp";
 
 export const projects = [
   {
@@ -43,5 +45,15 @@ export const projects = [
       "AI-powered healthcare platform connecting patients with verified doctors through intelligent recommendations, teleconsultation, appointment scheduling, and personalized healthcare guidance.",
     status: "In Development",
     tech: ["Healthcare", "AI", "Cloud", "Mobile"],
+  },
+
+  {
+    id: "campus-fish",
+    title: "Campus Fish",
+    image: campusfishImg,
+    description:
+      "An AI agent that reads university and college notice pages, understands what each circular means, and alerts students on Telegram when it affects their branch, semester and scheme. 1st place, Swim with TinyFish Hackathon.",
+    status: "Hackathon Winner",
+    tech: ["TinyFish Agent", "FastAPI", "Next.js", "Ollama LLM"],
   },
 ];

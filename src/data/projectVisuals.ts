@@ -5,4 +5,6 @@ export const PROJECT_VISUALS: Record<string, { width: number; height: number; fo
   "astro-rescue-ai": { width: 900, height: 1600, focus: "50% 45%" },
   "miro-fish": { width: 600, height: 1071, focus: "50% 40%" },
   fidus: { width: 800, height: 1000, focus: "45% 50%" },
+  // Poster: keep the "Campus Fish" title in frame.
+  "campus-fish": { width: 900, height: 1274, focus: "50% 22%" },
 };
