@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-// Small dedicated avatar (160px wide) instead of the full portrait.
-// `?no-inline`: keep it a separate (non-blocking) file instead of base64 in the JS bundle.
-import profile from "../assets/profile-avatar.webp?no-inline";
+import BrandMark from "./ui/BrandMark";
+import NavInk from "./ui/NavInk";
 import ThemeToggle from "./ui/ThemeToggle";
 
 const NAV_LINKS = [
@@ -88,7 +87,11 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 pt-3 md:pt-4">
       <nav ref={navRef} aria-label="Primary" className="container-page">
         <div className="relative">
-          <div className="flex h-14 items-center justify-between rounded-control border border-line bg-surface/90 pl-2 pr-2 shadow-card backdrop-blur-md transition-colors duration-300">
+          <div className="group relative flex h-14 items-center justify-between rounded-control border border-line bg-surface/90 pl-2 pr-2 shadow-card backdrop-blur-md transition-colors duration-300">
+            {/* Two tattoo-style lines weaving end to end behind the bar's content.
+                -z-10 keeps them above the bar's fill (the backdrop blur makes
+                the bar its own stacking context) but under links and buttons. */}
+            <NavInk className="-z-10 text-accent" />
             <Link
               to="/"
               state={{ scrollTo: "home" }}
@@ -96,13 +99,10 @@ export default function Navbar() {
               aria-label="Ankit Majumder, home"
               className="rounded-control"
             >
-              <img
-                src={profile}
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-full border border-line-strong object-cover transition-transform duration-300 ease-out-soft hover:scale-105"
-              />
+              {/* Ankit's mark in place of the photo. */}
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-canvas transition-transform duration-300 ease-out-soft hover:scale-105">
+                <BrandMark className="size-6 text-accent" />
+              </span>
             </Link>
 
             {/* Desktop links */}
@@ -127,14 +127,16 @@ export default function Navbar() {
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       />
                     )}
-                    <span className="relative">{link.label}</span>
+                    <span className="relative [text-shadow:0_0_3px_var(--color-surface),0_0_6px_var(--color-surface),0_0_10px_var(--color-surface)]">
+                      {link.label}
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
 
             <div className="flex items-center gap-1.5">
-              <ThemeToggle />
+              <ThemeToggle className="bg-surface" />
               <button
                 ref={menuButtonRef}
                 type="button"
@@ -142,7 +144,7 @@ export default function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls={MOBILE_MENU_ID}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line text-fg-muted transition-colors duration-200 hover:border-line-strong hover:bg-surface-2 hover:text-fg md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-surface text-fg-muted transition-colors duration-200 hover:border-line-strong hover:bg-surface-2 hover:text-fg md:hidden"
               >
                 {menuOpen ? (
                   <X aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />

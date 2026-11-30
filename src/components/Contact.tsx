@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { EMAIL, SOCIAL_LINKS } from "../data/contact";
 import hands from "../assets/contact/reaching-hands.webp";
+import BrandMark from "./ui/BrandMark";
 import Eyebrow from "./ui/Eyebrow";
 import ParallaxImage from "./ui/ParallaxImage";
 import Reveal from "./ui/Reveal";
@@ -30,7 +31,10 @@ export default function Contact() {
       <div className="container-page grid gap-14 py-section lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-8">
         <Reveal>
-          <Eyebrow>Contact</Eyebrow>
+          <div className="flex items-center gap-3">
+            <BrandMark className="size-7 text-accent" />
+            <Eyebrow>Contact</Eyebrow>
+          </div>
           <h2 id="contact-title" className="mt-4 font-display text-display-xl text-fg lg:text-[clamp(3.25rem,6.4vw,6.5rem)]">
             Let's build something <em className="text-fg-muted">meaningful.</em>
           </h2>

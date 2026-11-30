@@ -264,3 +264,9 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* NavInk: each line inks in from the left end of the bar (NavInk.tsx). */
+@keyframes nav-ink {
+  from { clip-path: inset(-50% 100% -50% 0); }
+  to { clip-path: inset(-50% -2% -50% 0); }
+}
