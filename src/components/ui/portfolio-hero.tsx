@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import FloatingPortrait from "./FloatingPortrait";
+import { CardHoverReveal, CardHoverRevealContent, CardHoverRevealMain } from "./reveal-on-hover";
 
 /* Portfolio hero: a stacked, oversized name that blurs in letter by letter, with
    the portrait as a pill floating over its centre, a tagline and a scroll cue.
@@ -87,6 +88,112 @@ export function BlurText({
 }
 // #endregion
 
+// #region Code name
+const CODE_NAME = "ROGUEFISTA";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>";
+
+/** The code name "decrypts": letters cycle through random glyphs and lock in
+    left to right each time the card opens. Static under reduced motion. */
+function ScrambleText({ text, active }: { text: string; active: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const [shown, setShown] = useState(text);
+
+  useEffect(() => {
+    if (!active || reduceMotion) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = now - start;
+      const locked = Math.floor(t / 55);
+      setShown(
+        Array.from(text, (ch, i) =>
+          i < locked ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+        ).join(""),
+      );
+      if (locked < text.length) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, reduceMotion, text]);
+
+  return (
+    <span aria-label={text}>
+      <span aria-hidden="true">{active && !reduceMotion ? shown : text}</span>
+    </span>
+  );
+}
+
+const FILE = [
+  { label: "Base", value: "Bangalore, IN" },
+  { label: "Class", value: "AI × Product" },
+  { label: "Active since", value: "2025" },
+  { label: "Weakness", value: "One more feature" },
+];
+
+/** The dossier that slides up under the portrait when it is tapped. */
+function CodeNameCard({ id, open, onClose }: { id: string; open: boolean; onClose: () => void }) {
+  return (
+    // Under the portrait on phones and tablets; beside it on large screens,
+    // where the portrait is tall enough that a card underneath would fall
+    // below the fold.
+    <div
+      className={`absolute left-1/2 top-full z-20 mt-4 w-[min(20rem,88vw)] -translate-x-1/2 sm:mt-6 lg:left-full lg:top-1/2 lg:mt-0 lg:ml-10 lg:-translate-y-1/2 lg:translate-x-0 ${open ? "" : "pointer-events-none"}`}
+    >
+      <CardHoverRevealContent
+        id={id}
+        role="dialog"
+        aria-label="Code name"
+        className="relative inset-auto space-y-4 rounded-2xl bg-surface/85 p-5 text-left text-fg shadow-card ring-1 ring-line"
+      >
+        <div className="flex items-center justify-between font-mono text-[0.625rem] uppercase leading-none tracking-[0.18em] text-fg-subtle">
+          <span>File 07 · Classified</span>
+          <span className="flex items-center gap-3">
+            <span className="flex items-center gap-1.5 text-accent">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-solid opacity-70" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-accent-solid" />
+              </span>
+              Active
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close code name"
+              className="-m-2 rounded-full p-2 text-fg-subtle transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <X aria-hidden="true" className="size-3.5" />
+            </button>
+          </span>
+        </div>
+
+        <div className="space-y-1">
+          <p className="font-mono text-[0.6875rem] uppercase leading-none tracking-[0.16em] text-fg-muted">Code name</p>
+          <p className="font-mono text-[1.75rem] font-bold leading-none tracking-tight text-accent">
+            <ScrambleText text={CODE_NAME} active={open} />
+          </p>
+        </div>
+
+        <p className="text-sm leading-relaxed text-fg-muted">
+          Ships at midnight, debugs at dawn. Turns half-formed ideas into working
+          AI products: fast, a little reckless, always curious. Last seen
+          somewhere between a prototype and production.
+        </p>
+
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-3">
+          {FILE.map((f) => (
+            <div key={f.label}>
+              <dt className="font-mono text-[0.5625rem] uppercase leading-none tracking-[0.16em] text-fg-subtle">{f.label}</dt>
+              <dd className="mt-1 text-[0.8125rem] leading-tight text-fg">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+      </CardHoverRevealContent>
+    </div>
+  );
+}
+// #endregion
+
 type PortfolioHeroProps = {
   /** The enclosing section: its scroll progress turns the portrait. */
   sectionRef: RefObject<HTMLElement | null>;
@@ -118,6 +225,36 @@ export default function PortfolioHero({
   scrollLabel,
 }: PortfolioHeroProps) {
   const nameClass = "block whitespace-nowrap justify-center";
+  const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const cardId = "hero-code-name";
+
+  const toggle = (next: boolean) => {
+    setOpen(next);
+    if (next) setSeen(true);
+  };
+
+  // Close on a tap outside the portrait and card, or on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!revealRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <div className="container-page relative flex min-h-[80svh] flex-col pb-2 pt-28 md:min-h-[100svh] md:pb-4 md:pt-32">
@@ -129,29 +266,60 @@ export default function PortfolioHero({
             <BlurText text={lastName} animateBy="letters" delay={100} className={nameClass} />
           </h1>
 
-          {/* Portrait pill over the centre of the name. */}
-          <div className="absolute left-1/2 top-1/2 z-10 w-[0.62em] -translate-x-1/2 -translate-y-1/2">
+          {/* Portrait pill over the centre of the name. Tapping it reveals
+              the code-name card underneath (tap again, tap outside or Esc to
+              close). */}
+          <CardHoverReveal
+            ref={revealRef}
+            open={open}
+            onOpenChange={toggle}
+            revealOnHover={false}
+            className="absolute left-1/2 top-1/2 z-10 w-[0.72em] -translate-x-1/2 -translate-y-1/2 overflow-visible"
+          >
+            {/* The toggle lives on this plain wrapper: inside FloatingPortrait's
+                3D (preserve-3d) layers, browsers can hit-test a mouse click to
+                the float layer rather than the button, but it always bubbles
+                here. The button's own (keyboard) clicks bubble here too. */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => toggle(!open)}
+              className="cursor-pointer"
             >
               <FloatingPortrait sectionRef={sectionRef} radiusClassName="rounded-full" floorShadow={false}>
-                <div className="h-[1.05em] overflow-hidden rounded-full bg-surface-2 shadow-[0_2px_4px_rgb(0_0_0/0.08),0_28px_56px_-18px_rgb(0_0_0/0.45)] ring-1 ring-line transition-transform duration-500 ease-out-soft hover:scale-[1.06]">
-                  {/* Largest above-the-fold image: fetch it first. */}
-                  <img
-                    src={portraitSrc}
-                    alt={portraitAlt}
-                    width={portraitWidth}
-                    height={portraitHeight}
-                    fetchPriority="high"
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: portraitFocus }}
-                  />
-                </div>
+                <button
+                  ref={triggerRef}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={cardId}
+                  aria-label={open ? "Hide code name" : "Reveal code name"}
+                  className={`block h-[1.2em] w-full cursor-pointer overflow-hidden rounded-full bg-surface-2 shadow-[0_2px_4px_rgb(0_0_0/0.08),0_28px_56px_-18px_rgb(0_0_0/0.45)] transition-[transform,box-shadow] duration-500 ease-out-soft hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${open ? "ring-2 ring-accent-solid" : "ring-1 ring-line"}`}
+                >
+                  <CardHoverRevealMain hoverScale={1.08}>
+                    {/* Largest above-the-fold image: fetch it first. */}
+                    <img
+                      src={portraitSrc}
+                      alt={portraitAlt}
+                      width={portraitWidth}
+                      height={portraitHeight}
+                      fetchPriority="high"
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: portraitFocus }}
+                    />
+                  </CardHoverRevealMain>
+                </button>
+                {/* Hint that the portrait does something; gone after the first open. */}
+                {!seen && (
+                  <span aria-hidden="true" className="pointer-events-none absolute right-[6%] top-[8%] flex size-2.5 sm:size-3">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-solid opacity-75" />
+                    <span className="relative inline-flex size-full rounded-full bg-accent-solid ring-2 ring-canvas" />
+                  </span>
+                )}
               </FloatingPortrait>
             </motion.div>
-          </div>
+            <CodeNameCard id={cardId} open={open} onClose={() => setOpen(false)} />
+          </CardHoverReveal>
         </div>
       </div>
 
