@@ -96,6 +96,19 @@
 }
 
 @theme {
+  /* Hero portrait idle float: slow, small, compositor-only. */
+  --animate-portrait-float: portrait-float 7s ease-in-out infinite;
+  --animate-portrait-shadow: portrait-shadow 7s ease-in-out infinite;
+
+  @keyframes portrait-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 var(--float, -10px); }
+  }
+  @keyframes portrait-shadow {
+    0%, 100% { scale: 1; }
+    50% { scale: 0.92; }
+  }
+
   /* Global accent: Acid Lime (project accents are separate, below). */
   --color-acid-lime: #c6f135;
   --color-acid-lime-deep: #4d6800;

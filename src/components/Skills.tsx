@@ -5,9 +5,10 @@ type Skill = { name: string; concept?: boolean };
 
 // Same groups and items as the original Skills section. `concept` marks
 // fields and practices, as opposed to specific languages, libraries or tools.
-const SKILL_GROUPS: { title: string; skills: Skill[] }[] = [
+const SKILL_GROUPS: { title: string; note: string; skills: Skill[] }[] = [
   {
     title: "Artificial Intelligence",
+    note: "Models & vision",
     skills: [
       { name: "Python" },
       { name: "TensorFlow" },
@@ -18,6 +19,7 @@ const SKILL_GROUPS: { title: string; skills: Skill[] }[] = [
   },
   {
     title: "Frontend",
+    note: "Interfaces & motion",
     skills: [
       { name: "React" },
       { name: "TypeScript" },
@@ -27,6 +29,7 @@ const SKILL_GROUPS: { title: string; skills: Skill[] }[] = [
   },
   {
     title: "Backend",
+    note: "APIs & services",
     skills: [
       { name: "Node.js" },
       { name: "Express" },
@@ -36,6 +39,7 @@ const SKILL_GROUPS: { title: string; skills: Skill[] }[] = [
   },
   {
     title: "Tools",
+    note: "Ship & collaborate",
     skills: [
       { name: "Git" },
       { name: "GitHub" },
@@ -45,9 +49,6 @@ const SKILL_GROUPS: { title: string; skills: Skill[] }[] = [
     ],
   },
 ];
-
-const TECH_CHIP = "border border-line-strong bg-surface text-fg";
-const CONCEPT_CHIP = "border border-dashed border-line-strong text-fg-muted italic";
 
 export default function Skills() {
   return (
@@ -59,41 +60,47 @@ export default function Skills() {
             titleId="skills-title"
             title={
               <>
-                Technologies{" "}
-                <em className="block text-fg-muted">I work with.</em>
+                Technologies <em className="block text-fg-muted">I work with.</em>
               </>
             }
             aside={
-              <ul aria-label="Legend" className="flex flex-wrap gap-3 lg:justify-end">
-                <li className={`rounded-control px-3 py-1 text-sm ${TECH_CHIP}`}>Technology</li>
-                <li className={`rounded-control px-3 py-1 text-sm ${CONCEPT_CHIP}`}>Concept</li>
-              </ul>
+              <p className="font-mono text-eyebrow uppercase lg:text-right">
+                <span className="text-fg">Technology</span>
+                <span className="mx-3 text-fg-subtle">/</span>
+                <span className="italic text-fg-subtle">Concept</span>
+              </p>
             }
           />
         </Reveal>
 
-        <div className="mt-14 border-b border-line md:mt-20">
+        <div className="mt-14 grid grid-cols-2 border-t border-line md:mt-20 lg:grid-cols-4">
           {SKILL_GROUPS.map((group, index) => (
-            <Reveal key={group.title} delay={Math.min(index, 2) * 0.05}>
-              <div className="grid gap-4 border-t border-line py-7 md:grid-cols-12 md:gap-8 md:py-8">
-                <div className="flex items-baseline gap-4 md:col-span-4">
-                  <span className="font-mono text-xs text-fg-subtle">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-lg font-semibold text-fg">{group.title}</h3>
-                </div>
-                <ul aria-label={`${group.title} skills`} className="flex flex-wrap gap-2 md:col-span-8">
-                  {group.skills.map((skill) => (
-                    <li
-                      key={skill.name}
-                      className={`rounded-control px-3.5 py-1.5 text-[0.9375rem] ${skill.concept ? CONCEPT_CHIP : TECH_CHIP}`}
+            <Reveal
+              key={group.title}
+              delay={index * 0.06}
+              className="border-b border-line py-8 odd:border-r odd:pr-4 even:pl-4 sm:odd:pr-8 sm:even:pl-8 lg:border-b-0 lg:border-r lg:px-8 lg:py-10 lg:first:pl-0 lg:last:border-r-0 lg:even:pl-8"
+            >
+              <p className="font-display text-[clamp(3rem,5vw,4.5rem)] leading-none text-fg-subtle/40">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-6 text-base font-semibold leading-snug text-fg sm:text-lg">{group.title}</h3>
+              <p className="mt-1 font-mono text-eyebrow uppercase text-fg-subtle">{group.note}</p>
+              <ul aria-label={`${group.title} skills`} className="mt-6 space-y-1">
+                {group.skills.map((skill) => (
+                  <li key={skill.name}>
+                    <span
+                      className={`group/skill relative inline-block py-1 text-base leading-snug sm:text-xl ${skill.concept ? "italic text-fg-muted" : "text-fg"}`}
                     >
                       {skill.name}
                       {skill.concept && <span className="sr-only"> (concept)</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out-soft group-hover/skill:scale-x-100"
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </div>

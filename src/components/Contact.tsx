@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { EMAIL, SOCIAL_LINKS } from "../data/contact";
-import BackgroundPaths from "./ui/background-paths";
+import hands from "../assets/contact/reaching-hands.webp";
 import Eyebrow from "./ui/Eyebrow";
+import ParallaxImage from "./ui/ParallaxImage";
 import Reveal from "./ui/Reveal";
 
 type CopyState = "idle" | "copied" | "failed";
@@ -26,12 +27,11 @@ export default function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line">
-      {/* Mirrors the hero's paths to close the page; kept to the right, away from the email and links. */}
-      <BackgroundPaths flip className="[mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent_5%,black_55%,transparent),linear-gradient(to_right,transparent_30%,black_85%)]" />
-      <div className="container-page py-section">
+      <div className="container-page grid gap-14 py-section lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-8">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
-          <h2 id="contact-title" className="mt-4 font-display text-display-xl text-fg">
+          <h2 id="contact-title" className="mt-4 font-display text-display-xl text-fg lg:text-[clamp(3.25rem,6.4vw,6.5rem)]">
             Let's build something <em className="text-fg-muted">meaningful.</em>
           </h2>
           <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-fg-muted md:text-xl md:leading-relaxed">
@@ -96,6 +96,20 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+        </Reveal>
+        </div>
+
+        {/* Two hands reaching: the visual for "let's connect". */}
+        <Reveal delay={0.12} className="hidden lg:col-span-4 lg:block">
+          <ParallaxImage
+            src={hands}
+            alt=""
+            width={820}
+            height={1046}
+            focus="55% 50%"
+            strength={6}
+            className="aspect-[4/5] w-full bg-[#0e1011]"
+          />
         </Reveal>
       </div>
     </section>

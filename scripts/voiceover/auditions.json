@@ -1,0 +1,25 @@
+{
+  "outputDir": "out/voiceover/auditions",
+  "defaults": {
+    "model": "bulbul:v4-flash",
+    "pace": 0.95,
+    "temperature": 0.6,
+    "sampleRate": 44100
+  },
+  "texts": {
+    "en": "Hi, I'm Ankit Majumder. A B.Tech student in Computer Science and Engineering, AI and Machine Learning, in Bengaluru. Chora, a concept for predictive mission control. Beyond code, I'm Chief Technical Leader of AWS Student Builder Group at E. P. C. E. T. Let's build something meaningful, together.",
+    "hi": "नमस्ते, मैं हूँ Ankit Majumder। Bengaluru में B.Tech कर रहा हूँ, Computer Science and Engineering, AI और Machine Learning में। Chora, predictive mission control का एक concept। Code के बाहर, मैं E. P. C. E. T. में AWS Student Builder Group का Chief Technical Leader हूँ। तो चलिए, मिलकर कुछ meaningful बनाते हैं।",
+    "hi_devanagari_terms": "नमस्ते, मैं हूँ अंकित मजूमदार। बेंगलुरु में बी.टेक कर रहा हूँ, कंप्यूटर साइंस एंड इंजीनियरिंग, एआई और मशीन लर्निंग में। चोरा, प्रेडिक्टिव मिशन कंट्रोल का एक कॉन्सेप्ट। कोड के बाहर, मैं ई. पी. सी. ई. टी. में एडब्ल्यूएस स्टूडेंट बिल्डर ग्रुप का चीफ़ टेक्निकल लीडर हूँ। तो चलिए, मिलकर कुछ मीनिंगफ़ुल बनाते हैं।"
+  },
+  "clips": [
+    { "file": "01-en-shubh_en_narration.wav", "speaker": "shubh_en_narration", "language": "en-IN", "text": "en" },
+    { "file": "02-en-shubh_en_narration_gentle.wav", "speaker": "shubh_en_narration_gentle", "language": "en-IN", "text": "en" },
+    { "file": "03-en-shubh_en_audiobook.wav", "speaker": "shubh_en_audiobook", "language": "en-IN", "text": "en" },
+    { "file": "04-en-girish_en_documentary.wav", "speaker": "girish_en_documentary", "language": "en-IN", "text": "en" },
+    { "file": "05-hi-shubh_hi_stories_mixed.wav", "speaker": "shubh_hi_stories_mixed", "language": "hi-IN", "text": "hi" },
+    { "file": "06-hi-shubh_hi_stories_dramatic.wav", "speaker": "shubh_hi_stories_dramatic", "language": "hi-IN", "text": "hi" },
+    { "file": "07-hi-shubh_enhi_companion.wav", "speaker": "shubh_enhi_companion", "language": "hi-IN", "text": "hi" },
+    { "file": "08-hi-girish_hi_devotional.wav", "speaker": "girish_hi_devotional", "language": "hi-IN", "text": "hi" },
+    { "file": "09-hi-shubh_hi_stories_mixed-devanagari.wav", "speaker": "shubh_hi_stories_mixed", "language": "hi-IN", "text": "hi_devanagari_terms" }
+  ]
+}

@@ -36,8 +36,8 @@ export default function Hero() {
               <img
                 src={cover}
                 alt=""
-                width={1200}
-                height={1350}
+                width={600}
+                height={1071}
                 decoding="async"
                 fetchPriority="high"
                 className="h-full w-full object-cover object-[50%_35%]"

@@ -1,0 +1,16 @@
+{
+  "outputDir": "out/voiceover/narration",
+  "defaults": {
+    "model": "bulbul:v4-flash",
+    "pace": 0.95,
+    "sampleRate": 44100
+  },
+  "texts": {
+    "en": "What happens when curiosity meets technology? Meet Ankit Majumder. A creator, a technology enthusiast, and a curious mind driven by the desire to turn ideas into something meaningful. He's pursuing a B. E. in Computer Science and Engineering in Bengaluru, specialising in AI and ML. Every idea he chases begins with a real problem. Chora, a concept for predictive mission control. Astro Rescue AI, in development, using computer vision for safer satellite rescues. Miro Fish, a research prototype exploring ways to connect students and farmers with useful information. And Fidus, in development, connecting patients with verified doctors. Beyond code, he leads. At E. P. C. E. T., he serves as Chief Technical Leader of the AWS Student Builder Group and Vice President of the Student Community. A HackerRank Campus Crew member, and for 2026, a Google Student Ambassador and Unstop Campus Champion. And you'll often find him at hackathons. He's working towards becoming a founder and an AI engineer. Let's build something meaningful, together.",
+    "hi": "जब curiosity और technology एक साथ आती हैं, तो क्या होता है? मिलिए Ankit Majumder से। एक creator, एक technology enthusiast, और एक ऐसी सोच रखने वाले इंसान से, जो ideas को कुछ meaningful बनाने का जुनून रखते हैं। वो Bengaluru में Computer Science and Engineering की पढ़ाई कर रहे हैं, AI और ML में specialisation के साथ। हर idea एक असली problem से शुरू होता है। Chora, predictive mission control का एक concept। Astro Rescue AI, development में, computer vision से safer satellite rescues के लिए। Miro Fish, एक research prototype, जो students और किसानों को काम की जानकारी से जोड़ने के तरीके खोज रहा है। और Fidus, development में, patients को verified doctors से जोड़ने के लिए। Code के बाहर, वो lead करते हैं। E. P. C. E. T. में AWS Student Builder Group के Chief Technical Leader, और Student Community के Vice President। HackerRank Campus Crew member, और 2026 के Google Student Ambassador और Unstop Campus Champion। Hackathons में भी वो अक्सर नज़र आते हैं। वो founder और AI engineer बनने की ओर बढ़ रहे हैं। तो चलिए, मिलकर कुछ meaningful बनाते हैं।"
+  },
+  "clips": [
+    { "file": "intro-en.wav", "speaker": "simran_en_narration", "language": "en-IN", "text": "en" },
+    { "file": "intro-hi.wav", "speaker": "simran_hi_narration", "language": "hi-IN", "text": "hi" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "outputDir": "out/voiceover/narration-mirna",
+  "defaults": {
+    "model": "bulbul:v4-flash",
+    "pace": 0.95,
+    "sampleRate": 44100
+  },
+  "texts": {
+    "en": "Hi, I'm Mirna, Ankit's virtual assistant. And today, I'm here to introduce you to my creator — Ankit.\n\nHe's a second-year Computer Science and Engineering student, specialising in Artificial Intelligence and Machine Learning at E. P. C. E. T., Bengaluru.\n\nBut for Ankit, technology isn't limited to one domain. He's constantly exploring emerging technologies, experimenting with new ideas, and understanding how intelligent systems can solve real-world challenges.\n\nHis interests span Artificial Intelligence, Machine Learning, Retrieval-Augmented Generation, or RAG, agentic AI, multimodal intelligence, computer vision, and intelligent automation.\n\nHe's particularly fascinated by how large language models, vector databases, semantic search, and autonomous AI agents can work together to build more context-aware and capable applications.\n\nAnd these interests translate into some exciting ideas.\n\nChora explores predictive mission control and intelligent systems for deep-sea exploration.\n\nAstro Rescue AI, currently in development, investigates computer vision techniques for satellite-rescue scenarios and safer space operations.\n\nMiro Fish is a research prototype exploring digital information systems that connect students and farmers.\n\nAnd Fidus is a healthcare platform in development, focused on connecting patients with verified doctors.\n\nBeyond technology, Ankit actively contributes to student communities.\n\nHe's the Chief Technical Leader of the AWS Student Builder Group and Vice President of the Student Community at E. P. C. E. T. He's also a HackerRank Campus Crew member, a 2026 Google Student Ambassador, and an Unstop Campus Champion.\n\nHis bigger ambition? To become an AI engineer, explore the boundaries of technology, and eventually build something of his own.\n\nAnd if you'd like to connect with Ankit, collaborate on ideas, or simply follow his journey, feel free to reach out.\n\nAnd if you're already part of his journey — thank you for being here and supporting him.\n\nI'm Mirna, and that's my creator, Ankit. See you around. Let's build something meaningful, together!"
+  },
+  "clips": [
+    {
+      "file": "intro-en-mirna.wav",
+      "speaker": "simran_en_narration",
+      "language": "en-IN",
+      "text": "en"
+    }
+  ]
+}

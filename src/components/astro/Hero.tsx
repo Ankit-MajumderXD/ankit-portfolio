@@ -29,11 +29,10 @@ export default function Hero() {
           </ButtonLink>
         </>
       }
-      mediaLayout="wide"
       media={
         cover && (
           <figure>
-            <div className="aspect-[16/9] overflow-hidden rounded-panel border border-line bg-surface-2 md:aspect-[21/8]">
+            <div className="aspect-[16/10] overflow-hidden rounded-panel border border-line bg-surface-2 lg:aspect-[4/5]">
               <img
                 src={cover}
                 alt=""
@@ -41,7 +40,7 @@ export default function Hero() {
                 height={1600}
                 decoding="async"
                 fetchPriority="high"
-                className="h-full w-full object-cover object-[50%_58%]"
+                className="h-full w-full object-cover object-[50%_45%]"
               />
             </div>
             {/* Mood artwork, not a product interface. */}

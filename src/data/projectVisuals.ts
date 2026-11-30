@@ -1,0 +1,8 @@
+// Presentation-only details per project id: dimensions are the cover image
+// sizes; focus picks the crop. Shared by the Frosted Folder and the index.
+export const PROJECT_VISUALS: Record<string, { width: number; height: number; focus: string }> = {
+  chora: { width: 720, height: 1286, focus: "50% 40%" },
+  "astro-rescue-ai": { width: 900, height: 1600, focus: "50% 45%" },
+  "miro-fish": { width: 600, height: 1071, focus: "50% 40%" },
+  fidus: { width: 800, height: 1000, focus: "45% 50%" },
+};

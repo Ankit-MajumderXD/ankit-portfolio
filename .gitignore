@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+# Local Remotion renders (npm run remotion:render)
+out
+
+# Environment files (API keys such as SARVAM_API_KEY stay local).
+# Only the empty template is committed.
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

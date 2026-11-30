@@ -1,7 +1,8 @@
-import astrotrackImg from "../assets/projects/astrotrack.webp";
-import mirofishImg from "../assets/projects/mirofish.webp";
-import choraImg from "../assets/projects/chora.webp";
-import fidusImg from "../assets/projects/fidus.webp";
+// Covers chosen by Ankit from his asset library (optimised WebP copies).
+import astrotrackImg from "../assets/projects/astro-cover.webp";
+import mirofishImg from "../assets/projects/mirofish-cover.webp";
+import choraImg from "../assets/projects/chora-cover.webp";
+import fidusImg from "../assets/projects/fidus-cover.webp";
 
 export const projects = [
   {
