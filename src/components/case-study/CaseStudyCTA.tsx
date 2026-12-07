@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SOCIAL_LINKS } from "../../data/contact";
 import Eyebrow from "../ui/Eyebrow";
 import Reveal from "../ui/Reveal";
+import SocialIcon from "../ui/SocialIcon";
 
 type CaseStudyCTAProps = {
   /** Keep "footer"/"contact" where existing in-page links target it. */
@@ -38,7 +39,7 @@ export default function CaseStudyCTA({ id, eyebrow, title, children, linkLabels 
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center gap-2 rounded-control bg-fg px-6 text-[0.9375rem] font-medium text-canvas transition-colors duration-200 hover:bg-fg/85"
+                className="group inline-flex h-14 items-center gap-2 rounded-control bg-fg px-6 text-[0.9375rem] font-medium text-canvas transition-colors duration-200 hover:bg-fg/85"
               >
                 {link.label}
                 <ArrowUpRight
@@ -55,8 +56,14 @@ export default function CaseStudyCTA({ id, eyebrow, title, children, linkLabels 
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center gap-2 rounded-control border border-line-strong px-6 text-[0.9375rem] font-medium text-fg transition-colors duration-200 hover:border-fg/40 hover:bg-surface-2"
+                className="group inline-flex h-14 items-center gap-3 rounded-control border border-line-strong pl-5 pr-6 text-[0.9375rem] font-medium text-fg transition-[transform,border-color,background-color] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-fg/40 hover:bg-surface-2 active:translate-y-0 motion-reduce:transform-none"
               >
+                <SocialIcon
+                  name={link.label}
+                  className={`size-6 shrink-0 opacity-85 transition-[transform,opacity,color] duration-300 ease-out-soft group-hover:scale-110 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transform-none ${
+                    link.label === "LinkedIn" ? "group-hover:text-[#0A66C2] dark:group-hover:text-[#4c9be8]" : ""
+                  }`}
+                />
                 {linkLabels[link.label] ?? link.label}
                 <ArrowUpRight
                   aria-hidden="true"
