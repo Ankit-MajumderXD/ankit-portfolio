@@ -90,6 +90,9 @@ export function BlurText({
 
 // #region Code name
 const CODE_NAME = "ROGUEFISTA";
+/** How long one portrait click owns the reveal: the card's 500 ms slide and
+    the code name's ~550 ms decrypt. */
+const TOGGLE_LOCK_MS = 600;
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>";
 
 /** The code name "decrypts": letters cycle through random glyphs and lock in
@@ -236,6 +239,18 @@ export default function PortfolioHero({
     if (next) setSeen(true);
   };
 
+  // One toggle per intentional click: while the card is still sliding in or
+  // out (and the code name decrypting), further clicks are ignored rather
+  // than restarting it. Covers double-clicks and rapid taps.
+  const reduceMotion = useReducedMotion();
+  const busyUntil = useRef(0);
+  const onPortraitClick = () => {
+    const now = performance.now();
+    if (now < busyUntil.current) return;
+    busyUntil.current = now + TOGGLE_LOCK_MS;
+    toggle(!open);
+  };
+
   // Close on a tap outside the portrait and card, or on Escape.
   useEffect(() => {
     if (!open) return;
@@ -276,17 +291,29 @@ export default function PortfolioHero({
             revealOnHover={false}
             className="absolute left-1/2 top-1/2 z-10 w-[0.72em] -translate-x-1/2 -translate-y-1/2 overflow-visible"
           >
-            {/* The toggle lives on this plain wrapper: inside FloatingPortrait's
-                3D (preserve-3d) layers, browsers can hit-test a mouse click to
-                the float layer rather than the button, but it always bubbles
-                here. The button's own (keyboard) clicks bubble here too. */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              onClick={() => toggle(!open)}
-              className="cursor-pointer"
             >
+            {/* All pointer interaction lives on this flat wrapper, outside
+                FloatingPortrait's 3D (preserve-3d) layers, which take no pointer
+                events. Hit-testing those moving 3D layers was unstable: a
+                hovered portrait would hit-test to the float layer behind it,
+                lose hover, shrink back and gain it again, every few frames,
+                which read as vibration. Hover and press scale this wrapper
+                (both are off under reduced motion, and whileHover never fires
+                for touch). The button's own keyboard clicks bubble here. */}
+            <motion.div
+              onClick={onPortraitClick}
+              whileHover={reduceMotion ? undefined : { scale: 1.03 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+              // Padding (offset by margin, so nothing moves) covers the
+              // portrait's idle float, which lifts it up to 10px above its box.
+              className="-my-3 cursor-pointer py-3"
+            >
+              <div className="pointer-events-none">
               <FloatingPortrait sectionRef={sectionRef} radiusClassName="rounded-full" floorShadow={false}>
                 <button
                   ref={triggerRef}
@@ -294,7 +321,7 @@ export default function PortfolioHero({
                   aria-expanded={open}
                   aria-controls={cardId}
                   aria-label={open ? "Hide code name" : "Reveal code name"}
-                  className={`block h-[1.2em] w-full cursor-pointer overflow-hidden rounded-full bg-surface-2 shadow-[0_2px_4px_rgb(0_0_0/0.08),0_28px_56px_-18px_rgb(0_0_0/0.45)] transition-[transform,box-shadow] duration-500 ease-out-soft hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${open ? "ring-2 ring-accent-solid" : "ring-1 ring-line"}`}
+                  className={`block h-[1.2em] w-full overflow-hidden rounded-full bg-surface-2 shadow-[0_2px_4px_rgb(0_0_0/0.08),0_28px_56px_-18px_rgb(0_0_0/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${open ? "ring-2 ring-accent-solid" : "ring-1 ring-line"}`}
                 >
                   <CardHoverRevealMain hoverScale={1.08}>
                     {/* Largest above-the-fold image: fetch it first. */}
@@ -312,11 +339,13 @@ export default function PortfolioHero({
                 {/* Hint that the portrait does something; gone after the first open. */}
                 {!seen && (
                   <span aria-hidden="true" className="pointer-events-none absolute right-[6%] top-[8%] flex size-2.5 sm:size-3">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-solid opacity-75" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-solid opacity-75 motion-reduce:animate-none" />
                     <span className="relative inline-flex size-full rounded-full bg-accent-solid ring-2 ring-canvas" />
                   </span>
                 )}
               </FloatingPortrait>
+              </div>
+            </motion.div>
             </motion.div>
             <CodeNameCard id={cardId} open={open} onClose={() => setOpen(false)} />
           </CardHoverReveal>
