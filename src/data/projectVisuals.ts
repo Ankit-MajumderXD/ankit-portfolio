@@ -7,4 +7,6 @@ export const PROJECT_VISUALS: Record<string, { width: number; height: number; fo
   fidus: { width: 800, height: 1000, focus: "45% 50%" },
   // Poster: keep the "Campus Fish" title in frame.
   "campus-fish": { width: 900, height: 1274, focus: "50% 22%" },
+  // Poster: keep the "PEHCHAAN" title and the face in frame.
+  pehchaan: { width: 900, height: 1320, focus: "50% 6%" },
 };
