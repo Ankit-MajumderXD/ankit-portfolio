@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { EMAIL, SOCIAL_LINKS } from "../data/contact";
+import { CONTACT_LINKS, EMAIL } from "../data/contact";
 import hands from "../assets/contact/reaching-hands.webp";
 import BrandMark from "./ui/BrandMark";
 import Eyebrow from "./ui/Eyebrow";
@@ -9,6 +9,13 @@ import Reveal from "./ui/Reveal";
 import SocialIcon from "./ui/SocialIcon";
 
 type CopyState = "idle" | "copied" | "failed";
+
+// Each logo takes its brand colour on hover (GitHub's is monochrome, so it
+// keeps the text colour). Lighter shades on the dark theme for contrast.
+const BRAND_HOVER: Partial<Record<(typeof CONTACT_LINKS)[number]["label"], string>> = {
+  LinkedIn: "group-hover:text-[#0A66C2] dark:group-hover:text-[#4c9be8]",
+  Instagram: "group-hover:text-[#E4405F] dark:group-hover:text-[#f77a92]",
+};
 
 export default function Contact() {
   const [copyState, setCopyState] = useState<CopyState>("idle");
@@ -83,7 +90,7 @@ export default function Contact() {
           </div>
 
           <ul className="mt-12 flex flex-wrap gap-3">
-            {SOCIAL_LINKS.map((link) => (
+            {CONTACT_LINKS.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
@@ -94,7 +101,7 @@ export default function Contact() {
                   <SocialIcon
                     name={link.label}
                     className={`size-6 shrink-0 opacity-85 transition-[transform,opacity,color] duration-300 ease-out-soft group-hover:scale-110 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transform-none ${
-                      link.label === "LinkedIn" ? "group-hover:text-[#0A66C2] dark:group-hover:text-[#4c9be8]" : ""
+                      BRAND_HOVER[link.label] ?? ""
                     }`}
                   />
                   {link.label}

@@ -12,3 +12,11 @@ export const SOCIAL_LINKS = [
     href: "https://github.com/Ankit-MajumderXD",
   },
 ] as const;
+
+export const INSTAGRAM = {
+  label: "Instagram",
+  href: "https://www.instagram.com/roguefista",
+} as const;
+
+/** The homepage Contact section's links: the shared profiles plus Instagram. */
+export const CONTACT_LINKS = [...SOCIAL_LINKS, INSTAGRAM] as const;

@@ -25,8 +25,17 @@ const MIXKIT_MUSIC_LICENSE = {
 
 export const PLAYLIST: Track[] = [
   {
-    // Calm classical: soft, reflective piano (Mixkit tags). First, so the player
-    // opens on something gentle.
+    // Fantasy orchestral: warm strings and piano, uplifting. Opens the player.
+    title: "Dreaming Big",
+    artist: "Ahjay Stelino",
+    src: "/music/dreaming-big-ahjay-stelino.mp3",
+    duration: 110,
+    palette: ["#a78bfa", "#f59e0b"], // violet into warm amber
+    source: MIXKIT,
+    license: MIXKIT_MUSIC_LICENSE,
+  },
+  {
+    // Calm classical: soft, reflective piano (Mixkit tags).
     title: "Classical 6",
     artist: "Jonny S.",
     src: "/music/classical-6-jonny-s.mp3",
@@ -42,16 +51,6 @@ export const PLAYLIST: Track[] = [
     src: "/music/games-music-grigoriy-nuzhny.mp3",
     duration: 118,
     palette: ["#c6f135", "#06b6d4"], // acid lime into cyan
-    source: MIXKIT,
-    license: MIXKIT_MUSIC_LICENSE,
-  },
-  {
-    // Fantasy orchestral: warm strings and piano, uplifting.
-    title: "Dreaming Big",
-    artist: "Ahjay Stelino",
-    src: "/music/dreaming-big-ahjay-stelino.mp3",
-    duration: 110,
-    palette: ["#a78bfa", "#f59e0b"], // violet into warm amber
     source: MIXKIT,
     license: MIXKIT_MUSIC_LICENSE,
   },
