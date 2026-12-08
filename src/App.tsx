@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollManager from "./components/ScrollManager";
 import SkipLink, { MAIN_CONTENT_ID } from "./components/SkipLink";
 import Navbar from "./components/Navbar";
+import MusicPlayer from "./components/MusicPlayer";
 import Home from "./pages/Home";
 
 import Chora from "./pages/Chora";
@@ -61,6 +62,9 @@ function App() {
           )}
         </Routes>
       </main>
+
+      {/* Outside <Routes>, so it stays mounted (and playing) across pages. */}
+      <MusicPlayer />
     </BrowserRouter>
   );
 }

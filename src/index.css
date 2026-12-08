@@ -106,6 +106,15 @@
     0%, 100% { translate: 0 0; }
     50% { translate: 0 var(--float, -10px); }
   }
+  /* Music player equaliser bars. */
+  --animate-eq: eq 1s ease-in-out infinite alternate;
+  @keyframes eq {
+    0% { scale: 1 0.3; }
+    35% { scale: 1 0.9; }
+    70% { scale: 1 0.45; }
+    100% { scale: 1 1; }
+  }
+
   @keyframes portrait-shadow {
     0%, 100% { scale: 1; }
     50% { scale: 0.92; }
@@ -271,4 +280,65 @@ body {
 @keyframes nav-ink {
   from { clip-path: inset(-50% 100% -50% 0); }
   to { clip-path: inset(-50% -2% -50% 0); }
+}
+
+/* Music player volume slider: a thin track filled with lime up to --fill. */
+.music-range {
+  appearance: none;
+  background: transparent;
+}
+.music-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--theme-accent-solid) var(--fill, 60%), var(--theme-line-strong) var(--fill, 60%));
+}
+.music-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--theme-line-strong);
+}
+.music-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--theme-accent-solid);
+}
+.music-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--theme-fg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  transition: scale 150ms ease;
+}
+.music-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--theme-fg);
+}
+.music-range:hover::-webkit-slider-thumb,
+.music-range:focus-visible::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+/* Progress variant: thinner track, thumb only on hover/focus, so it reads as
+   a progress line until touched. */
+.music-range--progress::-webkit-slider-runnable-track { height: 3px; }
+.music-range--progress::-moz-range-track,
+.music-range--progress::-moz-range-progress { height: 3px; }
+.music-range--progress::-webkit-slider-thumb {
+  margin-top: -4.5px;
+  width: 12px;
+  height: 12px;
+  scale: 0;
+  transition: scale 150ms ease;
+}
+.music-range--progress:hover::-webkit-slider-thumb,
+.music-range--progress:focus-visible::-webkit-slider-thumb { scale: 1; }
+.music-range--progress:disabled::-webkit-slider-thumb { scale: 0; }
+@media (hover: none) {
+  .music-range--progress:not(:disabled)::-webkit-slider-thumb { scale: 1; }
 }
